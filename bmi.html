@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+    <link rel="stylesheet" href="stylebmi.css">
+
+
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="box">
+            <div class="card_heder">BMI Calculator</div>
+            <div class="card_body">
+                <form onsubmit="return false">
+                    <div class="weigth">
+                        <h4>Weight</h4>
+                        <input type="number" placeholder="Enter your weight in kg" required id="weight">
+                    </div>
+                    <div class="heignt">
+                        <h4>Height</h4>
+                        <input type="text" placeholder="Enter your heignt in feet" required id="height">
+                    </div>
+                    <div class="bmivalue">
+                        <h4>BMI value</h4>
+                        <input type="number" placeholder="BMI value" id="bmivalue">
+                    </div>
+                    <div class="button">
+                        <button type="button" onclick="get_bmivalue()" class="btn1">Submit</button>
+                    </div>
+            </div>
+            </form>
+            <div class="card_footer">Healthy BMI range see here....</div>
+        </div>
+    </div>
+
+    <script>
+
+        function get_bmivalue() {
+            var weight = document.getElementById("weight").value;
+            var height = document.getElementById("height").value;
+
+            if (weight && height) {
+
+                height = height * 12;
+                height = height * 0.025;
+                console.log(height, weight)
+                var newbmivalue = weight / (height * height);
+                newbmivalue = Math.round(newbmivalue);
+
+                document.getElementById("bmivalue").value = newbmivalue;
+            }
+            else alert("Enter height and weight")
+        }
+    </script>
+
+</body>
+
+</html>
